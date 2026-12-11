@@ -1,0 +1,41 @@
+# HemaLinkAI local deployment. Dev-grade; see research/ethics.md for production hardening.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: hemalink
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hemalink_dev}
+      POSTGRES_DB: hemalink
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hemalink"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.backend
+    environment:
+      # Omit to use the built-in SQLite dev DB; set to use Postgres above.
+      HEMALINK_DB_URL: ${HEMALINK_DB_URL:-}
+      HEMALINK_SECRET: ${HEMALINK_SECRET:-change-me-in-prod}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:

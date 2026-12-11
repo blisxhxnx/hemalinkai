@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+body { @apply bg-slate-50 text-ink antialiased; margin: 0; font-family: Inter, system-ui, sans-serif; }
+
+.card { @apply bg-white rounded-xl border border-slate-200 shadow-sm p-5; }
+.btn { @apply inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition; }
+.btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+.btn-ghost { @apply btn text-brand-700 hover:bg-brand-50; }
+.badge { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+.badge-high { @apply badge bg-emerald-100 text-emerald-700; }
+.badge-moderate { @apply badge bg-amber-100 text-amber-700; }
+.badge-insufficient { @apply badge bg-rose-100 text-rose-700; }
+.th { @apply text-left text-xs font-semibold uppercase tracking-wide text-muted px-3 py-2; }
+.td { @apply px-3 py-2 text-sm border-t border-slate-100; }

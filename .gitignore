@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Data & artifacts (regenerate with scripts/)
+data/hemalink.db
+*.sqlite
+experiments/full_run.log
+experiments/**/*.pkl
+
+# Keep real raw UCI + synthetic CSVs + results so the repo is reproducible-by-read:
+# (comment the lines below out if the repo must stay lightweight)
+# data/raw/
+# data/synthetic/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+.env

@@ -1,0 +1,14 @@
+{
+  "dataset": "UCI Blood Transfusion Service Center",
+  "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/blood-transfusion/transfusion.data",
+  "downloaded_utc": "2026-12-11T09:17:02.096012Z",
+  "bytes": 12843,
+  "shape": [
+    748,
+    5
+  ],
+  "sha256": "96c8e1091b9c037bcaf25a19b24b49d07771cd88689ffd273e056e9e8845ffe7",
+  "origin": "Yeh et al., Expert Systems with Applications 2009; DOI 10.1016/j.eswa.2008.07.018",
+  "is_real_data": true,
+  "note": "Donor-return RFM benchmark only; not thalassemia."
+}

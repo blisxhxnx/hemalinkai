@@ -1,0 +1,13 @@
+# HemaLinkAI research library (Python 3.11, CPU-only).
+numpy>=1.26,<2.2
+pandas>=2.0
+scipy>=1.11
+scikit-learn>=1.4
+xgboost>=2.0
+torch>=2.2            # CPU build is sufficient
+networkx>=3.0
+matplotlib>=3.7
+pytest>=7.4           # tests
+# Backend extras: see backend/requirements.txt
+# Deliberately NOT required (avoided heavy/optional deps): torch_geometric, shap,
+# lightgbm, lifelines, prophet, statsmodels.

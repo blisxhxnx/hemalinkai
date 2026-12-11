@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,hyperref,xcolor,caption}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!40!black, urlcolor=blue!50!black}
+\title{\textbf{HemaLinkAI: An Uncertainty-Aware, Temporal Graph and Fair-Allocation
+Framework for Donor Mobilization in Transfusion-Dependent Thalassemia}\\[2pt]
+\large\textcolor{red}{Research prototype — synthetic simulation + real UCI donor benchmark;
+decision-support only, not clinically validated}}
+\author{HemaLinkAI Project}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Coordinating compatible blood donors for transfusion-dependent thalassemia patients is a
+recurring, time-critical, and equity-sensitive problem. We present \textbf{HemaLinkAI}, an
+integrated decision-support framework that (i) forecasts a patient's next transfusion window
+with calibrated uncertainty, (ii) predicts donor willingness, (iii) represents the evolving
+patient--donor system as a temporal bipartite graph, and (iv) allocates compatible, consenting,
+eligible donors under explicit \emph{fairness} constraints. Blood-group compatibility,
+consent, and donation spacing are enforced as \emph{hard constraints}; the system never
+authorises a medical decision. We evaluate on a seeded, realistic \emph{synthetic} simulation
+and the \emph{real} UCI Blood Transfusion benchmark. Five of six pre-registered hypotheses are
+supported: ML forecasting beats interval baselines (MAE $3.48$ vs $3.76$), willingness-aware
+allocation doubles first-choice success ($0.205$ vs $0.100$), fairness-aware assignment raises
+Jain's index ($0.59\!\to\!0.76$), selective prediction improves reliability ($0.97$ vs $0.91$
+accuracy at $80\%$ coverage), and the system degrades gracefully under $30\%$ missing data. We
+\emph{honestly} report that the temporal graph yields only a marginal gain over strong tabular
+features at this data scale. Our contribution is the \emph{integration} and a reproducible
+testbed, not a clinical claim.
+\end{abstract}
+
+\section{Introduction}
+Transfusion-dependent thalassemia requires lifelong, regular red-cell transfusions. Matching
+the right compatible donor at the right time is complicated by patient-specific demand,
+uncertain donor availability, scarcity of rare blood groups, and over-reliance on a few
+willing donors. Prior work forecasts blood demand at the \emph{population} level using
+statistical models~\cite{wong2013thalassemia}, or predicts donor return in
+isolation~\cite{yeh2009rfm}; we are not aware of an integrated, uncertainty-aware, and
+fairness-constrained \emph{coordination} framework. HemaLinkAI targets that gap while treating
+safety as hard constraints and keeping a human in the loop.
+
+\section{Related Work}
+Demand forecasting for thalassemia is largely population-level and
+statistical~\cite{wong2013thalassemia}; donor-return prediction is donor-level and
+cross-sectional~\cite{yeh2009rfm}. Dynamic-graph learning~\cite{rossi2020tgn,hamilton2017graphsage},
+fair allocation~\cite{jain1984fairness,kuhn1955hungarian}, conformal
+uncertainty~\cite{angelopoulos2021conformal}, and selective
+prediction~\cite{geifman2017selective} are mature individually but rarely combined for
+patient--donor coordination. See \texttt{research/literature\_review.md}.
+
+\section{Data}
+\textbf{Real.} UCI Blood Transfusion Service Center~\cite{ucibloodtransfusion,yeh2009rfm}: 748
+donors, RFM features, prevalence $0.238$ — used \emph{only} as a donor-return benchmark.
+\textbf{Synthetic.} A seeded longitudinal simulation (300 patients, 900 donors, 12 banks,
+$\sim$2 years) with injected donor fatigue, seasonality, rare-group scarcity, distance
+effects, missingness, and a \emph{latent} collaborative structure (not an observable feature).
+Real and synthetic data are never merged. Full audit:
+\texttt{research/dataset\_audit.md}.
+
+\section{Methods}
+\textbf{M1 Forecasting.} Last-interval/moving-average/exp-smoothing baselines vs RF/XGBoost on
+chronologically split per-patient histories; split-conformal prediction
+intervals~\cite{angelopoulos2021conformal} and confidence tiers.
+\textbf{M2 Donor response.} Logistic/RF/XGBoost with class weighting and isotonic calibration;
+ROC-AUC, PR-AUC, Brier.
+\textbf{M3 Graph.} A compact bipartite GraphSAGE~\cite{hamilton2017graphsage} with learnable
+node-ID embeddings and time-decay edge aggregation, compared against a non-graph tabular model
+and a static-graph variant (link prediction / ranking).
+\textbf{M4 Allocation.} Weekly rounds with hard constraints (ABO/Rh compatibility, consent,
+$\geq$90-day spacing); strategies: greedy-nearest, probability-greedy, Hungarian
+efficiency~\cite{kuhn1955hungarian}, and Hungarian fairness (Jain~\cite{jain1984fairness}).
+\textbf{M5 Uncertainty.} Risk--coverage / selective prediction~\cite{geifman2017selective}.
+\textbf{M6/M7.} Permutation + occlusion explanations; consent-gated, non-coercive,
+safety-validated communication (never auto-sent).
+
+\section{Results}
+\begin{table}[h]\centering\small
+\caption{Forecasting (days-to-next). ML beats interval baselines (H1).}
+\begin{tabular}{lcccc}\toprule
+Model & MAE & RMSE & PICP(90\%) & MPIW \\ \midrule
+XGBoost & \textbf{3.48} & 5.22 & 0.928 & 19.8 \\
+Random forest & 3.49 & 5.29 & 0.927 & 20.2 \\
+Exp.\ smoothing & 3.76 & 5.51 & 0.934 & 21.5 \\
+Last interval & 4.01 & 6.46 & 0.938 & 26.0 \\ \bottomrule
+\end{tabular}\end{table}
+
+\begin{table}[h]\centering\small
+\caption{Allocation strategies. Willingness drives success (H2); fairness drives equity (H4).}
+\begin{tabular}{lcccc}\toprule
+Strategy & Success & Jain & Unique donors & Avg dist (km) \\ \midrule
+Greedy nearest & 0.100 & 0.556 & 393 & 48.5 \\
+Prob.\ greedy & 0.205 & 0.597 & 533 & 84.6 \\
+Hungarian (eff.) & 0.207 & 0.593 & 550 & 60.0 \\
+Hungarian (fair) & 0.197 & \textbf{0.758} & 603 & 63.9 \\ \bottomrule
+\end{tabular}\end{table}
+
+Donor-return on \emph{real} UCI: logistic regression ROC-AUC $0.735$, PR-AUC $0.490$
+(prevalence $0.238$) — consistent with the literature. Selective prediction raised donor-task
+accuracy to $0.969$ at $80\%$ coverage vs $0.908$ full (H5). Under $30\%$ missing records the
+RF forecaster rose only to MAE $3.57$ vs the baseline's $4.01$ (H6). For link prediction (H3),
+non-graph / static / temporal MRR were $0.734 / 0.740 / 0.738$: \emph{the graph's advantage is
+marginal at this scale}, which we report rather than inflate.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.48\textwidth]{figures/fig_forecasting_mae.png}\hfill
+\includegraphics[width=0.48\textwidth]{figures/fig_matching_fairness.png}
+\caption{Left: forecasting MAE. Right: success vs Jain fairness across strategies.}
+\end{figure}
+
+\section{Ethics and Safety}
+HemaLinkAI is decision support: it never authorises transfusion, approves a unit, or
+determines medical eligibility. Compatibility is a necessary-not-sufficient filter;
+non-consenting donors are never contacted; messages are non-coercive and never auto-sent; no
+real patient PII exists. See \texttt{research/ethics.md}.
+
+\section{Limitations}
+The patient--donor network is synthetic; only donor-return (UCI) is real. H1's margin is
+modest and H3's graph gain is marginal. No clinical validation or deployment is claimed. See
+\texttt{research/limitations.md}.
+
+\section{Conclusion}
+HemaLinkAI integrates forecasting, willingness prediction, a temporal graph, fair constrained
+allocation, and calibrated abstention into one reproducible, safety-first framework, reporting
+both positive and negative results honestly.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

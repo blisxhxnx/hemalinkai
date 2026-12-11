@@ -1,0 +1,31 @@
+{
+  "config": {
+    "n_patients": 300,
+    "n_donors": 900,
+    "n_blood_banks": 12,
+    "horizon_days": 730,
+    "start": "2023-01-01",
+    "seed": 0,
+    "missing_hb_rate": 0.25,
+    "max_candidates_per_request": 12,
+    "w_bias": 1.3,
+    "w_recency": 0.8,
+    "w_frequency": 0.4,
+    "w_distance_km": -0.008,
+    "w_fatigue": -0.45,
+    "w_season": 0.35,
+    "w_prev_accept": 0.8,
+    "fatigue_window_days": 30,
+    "latent_dim": 3,
+    "w_affinity": 0.9,
+    "latent_drift": 0.15
+  },
+  "counts": {
+    "patients": 300,
+    "donors": 900,
+    "responses": 130813,
+    "forecasting": 10317,
+    "graph_edges": 130813
+  },
+  "note": "SYNTHETIC data -- not real patient/donor records."
+}

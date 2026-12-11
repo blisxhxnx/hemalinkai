@@ -1,0 +1,67 @@
+{
+  "hardware": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.0",
+    "cpu_count": 4,
+    "torch": "2.6.0+cpu",
+    "cuda": false
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "data": {
+    "synthetic_responses": 130813,
+    "synthetic_response_rate": 0.1353458754099363
+  },
+  "H1_forecasting": {
+    "best_ml_mae": 3.4794554754304357,
+    "best_baseline_mae": 3.7614478608467845,
+    "supported": true
+  },
+  "M2_uci_best_pr_auc": 0.4897360718781639,
+  "M2_syn_best_pr_auc": 0.5329771522011609,
+  "H3_graph": {
+    "pr_auc": {
+      "non_graph": 0.5225063691096427,
+      "static_graph": 0.5255850349336191,
+      "temporal_graph": 0.5264411274315096
+    },
+    "ndcg@5": {
+      "non_graph": 0.7336874543353481,
+      "static_graph": 0.737444001523398,
+      "temporal_graph": 0.7363981065607171
+    },
+    "temporal_beats_nongraph": true,
+    "temporal_beats_static": true
+  },
+  "H2_willingness": {
+    "greedy_nearest_success": 0.10031919744642043,
+    "prob_greedy_success": 0.20510483135824978,
+    "supported": true
+  },
+  "H4_fairness": {
+    "eff_jain": 0.5930387216794589,
+    "fair_jain": 0.7579579000805569,
+    "eff_success": 0.20647219690063812,
+    "fair_success": 0.19690063810391978,
+    "supported": true
+  },
+  "H5_uncertainty": {
+    "forecast_aurc": 1.536399406666501,
+    "risk_full": 3.501251403273778,
+    "risk_at_50pct": 1.8131083609728245,
+    "donor_selective": {
+      "coverage": 0.800015289350967,
+      "selective_accuracy": 0.9692785475394171,
+      "full_accuracy": 0.9081492240654384
+    },
+    "supported": true
+  },
+  "H6_robustness": {
+    "ml_mae_30pct_missing": 3.566063028481519,
+    "baseline_mae_30pct_missing": 4.009209888511876,
+    "supported": true
+  }
+}

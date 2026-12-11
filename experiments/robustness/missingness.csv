@@ -1,0 +1,9 @@
+missing_rate,model,mae
+0.0,last_interval,4.009209888511876
+0.0,random_forest,3.4944297421272754
+0.1,last_interval,4.009209888511876
+0.1,random_forest,3.51210725452142
+0.2,last_interval,4.009209888511876
+0.2,random_forest,3.525914393935183
+0.3,last_interval,4.009209888511876
+0.3,random_forest,3.566063028481519

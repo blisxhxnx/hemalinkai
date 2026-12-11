@@ -1,0 +1,15 @@
+# HemaLinkAI backend (Python 3.11). Core ML deps come from the hemalink package.
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.5
+sqlalchemy>=2.0
+# ML / data (shared with the hemalink research library)
+numpy>=1.26,<2.2
+pandas>=2.0
+scipy>=1.11
+scikit-learn>=1.4
+xgboost>=2.0
+torch>=2.2          # CPU build is sufficient
+# Notes:
+#  - PostgreSQL in production: pip install psycopg2-binary and set HEMALINK_DB_URL.
+#  - No paid APIs are required. LLM communication uses safe deterministic templates.

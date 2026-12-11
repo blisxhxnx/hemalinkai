@@ -1,0 +1,18 @@
+# HemaLinkAI backend (FastAPI). CPU-only.
+FROM python:3.11-slim
+
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+
+# Install research lib + backend deps
+COPY requirements.txt backend/requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt -r backend/requirements.txt \
+    && pip install --no-cache-dir "psycopg2-binary>=2.9"
+
+COPY hemalink ./hemalink
+COPY backend ./backend
+COPY data ./data
+
+EXPOSE 8000
+# Seeds a demo DB on first boot if empty, then serves the API.
+CMD ["sh", "-c", "python -m backend.app.seed || true; uvicorn backend.app.main:app --host 0.0.0.0 --port 8000"]
